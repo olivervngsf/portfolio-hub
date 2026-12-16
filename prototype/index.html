@@ -12,7 +12,7 @@
 :root{color-scheme:dark;--bg:#0c0c0b;--ink:#f3efe7;--mute:#a7a299;--line:#2a2926;--or:#ff5b22;--paper:#f3efe7;--paperInk:#151413;
 --ease:cubic-bezier(.2,.7,.1,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
@@ -149,8 +149,66 @@ footer h2{max-width:13ch;margin-bottom:36px}
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  h1 .ln span,.sub,.cta,.rv,.step,.glyphs div{opacity:1!important;transform:none!important}
  .say .w{opacity:1}
+ .ing{transform:none!important;opacity:1!important}
  .card{position:relative;top:auto}
+ .pin{height:auto}.pin .sticky{position:relative;height:auto;padding:100px 0}.pin .say1{position:relative;opacity:1;transform:none;margin-bottom:24px}.pin .steps{min-height:0}
 }
+/* text roll on hover */
+.roll{display:inline-grid;overflow:hidden;line-height:1.25;height:1.25em}
+.roll>span{grid-area:1/1;transition:transform .45s var(--ease)}
+.roll>span+span{transform:translateY(105%)}
+a:hover .roll>span:first-child{transform:translateY(-105%)}
+a:hover .roll>span+span{transform:none}
+/* magnetic */
+.mag{transition:transform .35s var(--ease)}
+/* pinned scrollytelling */
+.pin{height:300vh;position:relative;background:#101626;color:#eef1f8}
+.pin .sticky{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
+.pin .grid2{display:grid;gap:32px;align-items:center}
+@media(min-width:860px){.pin .grid2{grid-template-columns:1fr 1.1fr}}
+.pin .steps{position:relative;min-height:220px}
+.pin .say1{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:.7s var(--ease)}
+.pin .say1.on{opacity:1;transform:none}
+.pin .say1 small{display:block;font-weight:800;color:var(--or);font-size:14px;margin-bottom:12px}
+.pin .say1 p{margin:0;font-size:clamp(26px,3.4vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:800}
+.pin .dots{display:flex;gap:8px;margin-top:24px}.pin .dots i{width:28px;height:3px;border-radius:2px;background:#2c3550;transition:background .4s}.pin .dots i.on{background:var(--or)}
+.pin .panels{width:min(100%,520px);justify-self:center}
+.pin .panels b{transition:none}
+.pin .panels .flow{transition:opacity .4s}
+/* split-flap */
+.flap{display:inline-flex;gap:3px}
+.flap span{display:inline-grid;place-items:center;min-width:1.05em;height:1.5em;padding:0 2px;border-radius:4px;background:var(--c-ink);color:var(--c-bg);font-weight:800;font-variant-numeric:tabular-nums;position:relative}
+.flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--c-bg);opacity:.35}
+/* reveal footer */
+main{position:relative;z-index:1;background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){footer.rev{position:fixed;left:0;right:0;bottom:0;z-index:0}}
+/* curved wipe into paper sections */
+.wipe{position:relative}
+.wipe::before{content:"";position:absolute;left:-10%;right:-10%;top:0;height:var(--cw,160px);transform:translateY(-99%);background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+/* horizontal timeline on wide screens */
+@media(min-width:860px) and (prefers-reduced-motion:no-preference){
+ .chap.hz{height:260vh;padding:0}
+ .chap.hz>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:none;padding-left:max(40px,calc((100vw - 1160px)/2))}
+ .chap.hz .tl{display:flex;gap:56px;width:max-content;will-change:transform}
+ .chap.hz .ch{width:380px;flex:none}
+ .chap.hz .ch h4{font-size:44px}
+ .chap.hz .tl::before,.chap.hz .tl .prog{right:0}
+}
+/* scramble */
+.scr{display:inline-block}
+.pin .wrap{width:100%}
+/* recipe / mise en place */
+.recipe{background:#1a1714}
+.recipe .board{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.recipe .board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.recipe .board{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ing{background:#f3efe7;color:#151413;border-radius:18px;padding:22px;min-height:230px;display:flex;flex-direction:column;gap:10px;transition:transform 1s var(--ease),opacity 1s;transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:.0}
+.board.in .ing{transform:none;opacity:1}
+.ing small{font-weight:800;font-size:12.5px;letter-spacing:.06em;color:#b8461a}
+.ing h4{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.ing p{margin:0;font-size:15px;color:#4a463f}
+.ing .lab{margin-top:auto;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.05em;background:#151413;color:#f3efe7;border-radius:99px;padding:5px 10px}
+.recipe .note{color:var(--mute);margin-top:28px;font-size:15px}
 </style>
 </head>
 <body>
@@ -270,14 +328,15 @@ footer h2{max-width:13ch;margin-bottom:36px}
         </g>
     </g>
 </svg><span>Oliver Nguyen</span></a>
- <ul><li><a href="#work">Work</a></li><li><a href="#path">Path</a></li><li><a href="#contact">Contact</a></li><li><a class="cv" href="#contact">Resume</a></li></ul>
+ <ul><li><a href="#work">Work</a></li><li><a href="#story">Story</a></li><li><a href="#path">Path</a></li><li><a href="#recipe">Recipe</a></li><li><a href="#contact">Contact</a></li><li><a class="cv" href="#contact">Resume</a></li></ul>
 </div></nav>
 
+<main id="main">
 <header class="hero" id="top">
  <canvas id="field" aria-hidden="true"></canvas>
  <div class="wrap">
   <p class="kick"><b>Senior product designer.</b> 5 years at Splunk. Now building 0→1.</p>
-  <h1><span class="ln"><span>I make</span></span><span class="ln"><span>complicated</span></span><span class="ln"><span>systems <em>simple.</em></span></span></h1>
+  <h1><span class="ln"><span>I make</span></span><span class="ln"><span><span class="scr" id="scr">complicated</span></span></span><span class="ln"><span>systems <em>simple.</em></span></span></h1>
   <p class="sub">I designed observability tools at Splunk (Real User Monitoring, Synthetics, Data Viz). Now I partner with founders to ship first products, and I build with AI myself.</p>
   <div class="cta"><a class="btn pri" href="#work">See the work <i>→</i></a><a class="btn" href="#contact">Get my resume</a></div>
  </div>
@@ -291,9 +350,24 @@ footer h2{max-width:13ch;margin-bottom:36px}
  <div class="stack" id="cards"></div>
 </div></section>
 
-<section class="chap" id="path"><div class="wrap">
+<section class="pin" id="story" aria-label="How one page replaced many"><div class="sticky"><div class="wrap grid2">
+ <div><div class="steps">
+  <div class="say1"><small>THE PROBLEM · RUM</small><p>Engineers opened web metrics one panel at a time.</p></div>
+  <div class="say1"><small>THE CALL</small><p>I pushed for one investigation page, not one more patch per complaint.</p></div>
+  <div class="say1"><small>THE RESULT · VALIDATED</small><p>Customers validated it. The model shipped in APM, built for RUM.</p></div>
+ </div><div class="dots"><i></i><i></i><i></i></div></div>
+ <div class="panels" id="pinPanels">PANELS<div class="flow"><div class="bar"></div><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#ff5b22" stroke-width="3" vector-effect="non-scaling-stroke" points="0,30 12,26 22,28 34,18 46,22 58,12 70,16 82,8 100,10"/></svg><div class="rows"><span style="width:90%"></span><span style="width:70%"></span><span style="width:80%"></span></div></div></div>
+</div></div></section>
+
+<section class="chap hz wipe" id="path"><div class="wrap">
  <div class="head rv"><h2>The path so far</h2><p>Agency, big company, a planned reset, then founders. Each chapter added a layer.</p></div>
  <div class="tl" id="tl"><span class="prog" id="prog"></span></div>
+</div></section>
+
+<section class="recipe" id="recipe"><div class="wrap">
+ <div class="head rv"><h2>How I cook up a product</h2><p>Design is a lot like cooking. Prep everything, pick what matters, plate it, taste, adjust. Here's ChiroTrack as a recipe.</p></div>
+ <div class="board" id="board"></div>
+ <p class="note rv">Mise en place: everything in its place before the heat goes on. Same as the dots at the top of this page.</p>
 </div></section>
 
 <section><div class="wrap say" id="say">
@@ -302,7 +376,8 @@ footer h2{max-width:13ch;margin-bottom:36px}
  <p>I get people who don't report to me to build on <em>one direction.</em></p>
 </div></section>
 
-<footer id="contact"><div class="wrap">
+</main>
+<footer id="contact" class="rev"><div class="wrap">
  <h2 class="rv">Hiring a founding or senior designer?</h2>
  <div class="links rv">
   <a class="btn pri" href="#contact">Download resume <i>↓</i></a>
@@ -344,8 +419,8 @@ const words=['Splunk','Real User Monitoring','Synthetics','Design systems','0→
 document.getElementById('mq').innerHTML=[...words,...words].map(w=>`<span>${w} <b>/</b></span>`).join('');
 const vizHTML={
  chiro:`<div class="path" data-v="chiro">${['Join','Module 1','First lesson','Save and leave','Come back','Lesson done'].map((s,i)=>`<div class="step"><i>${i==5?'✓':''}</i>${s}</div>`).join('')}</div>`,
- rum:`<div class="panels" data-v="rum">${Array.from({length:12},(_,i)=>`<b style="left:${(i%4)*25+1}%;top:${Math.floor(i/4)*33.3+1}%;width:23%;height:31%"></b>`).join('')}<div class="flow"><div class="bar"></div><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#ff5b22" stroke-width="1.6" points="0,30 12,26 22,28 34,18 46,22 58,12 70,16 82,8 100,10"/></svg><div class="rows"><span style="width:90%"></span><span style="width:70%"></span><span style="width:80%"></span></div></div></div>`,
- chrome:`<div class="time" data-v="chrome"><div><label><span>Before: script it by hand</span><span>Hours</span></label><div class="track"><span></span></div></div><div class="after"><label><span>After: record and import</span><span>~15 min</span></label><div class="track"><span></span></div></div></div>`,
+ rum:`<div class="panels" data-v="rum">${Array.from({length:12},(_,i)=>`<b style="left:${(i%4)*25+1}%;top:${Math.floor(i/4)*33.3+1}%;width:23%;height:31%"></b>`).join('')}<div class="flow"><div class="bar"></div><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#ff5b22" stroke-width="3" vector-effect="non-scaling-stroke" points="0,30 12,26 22,28 34,18 46,22 58,12 70,16 82,8 100,10"/></svg><div class="rows"><span style="width:90%"></span><span style="width:70%"></span><span style="width:80%"></span></div></div></div>`,
+ chrome:`<div class="time" data-v="chrome"><div><label><span>Before: script it by hand</span><span>Hours</span></label><div class="track"><span></span></div></div><div class="after"><label><span>After: record and import</span><span class="flap" data-to="15 MIN" data-from="HOURS"></span></label><div class="track"><span></span></div></div></div>`,
  glyph:`<div class="glyphs" data-v="glyph">${glyphs()}</div>`,
  pos:`<div class="pos"><div><span>Gel manicure</span><span>45 min</span></div><div><span>Pedicure</span><span>60 min</span></div><span class="sk"></span><span class="sk" style="width:70%"></span><div><span>Checkout</span><span>Next: real salon</span></div></div>`
 };
@@ -424,12 +499,78 @@ function onScroll(){
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
 if(R){chs.forEach(c=>c.classList.add('lit'));prog.style.width='100%'}
 
+
+/* ---------- pinned story ---------- */
+const pp=document.getElementById('pinPanels'),pinS=document.getElementById('story');
+pp.insertAdjacentHTML('afterbegin',Array.from({length:12},(_,i)=>`<b data-x="${(i%4)*25+1}" data-y="${Math.floor(i/4)*33.3+1}"></b>`).join(''));
+pp.innerHTML=pp.innerHTML.replace('PANELS','');
+const pb=[...pp.querySelectorAll('b')],says=[...pinS.querySelectorAll('.say1')],pdots=[...pinS.querySelectorAll('.dots i')],flow=pp.querySelector('.flow');
+function pinTick(){
+ const r=pinS.getBoundingClientRect(),k=R?1:Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ const st=k<.34?0:k<.67?1:2;says.forEach((e,i)=>e.classList.toggle('on',R||i===st));pdots.forEach((e,i)=>e.classList.toggle('on',i<=st));
+ const m=Math.min(1,Math.max(0,(k-.3)/.45)),e=1-Math.pow(1-m,3);
+ pb.forEach((b,i)=>{const jx=Math.sin(i*7)*6*(1-e),jy=Math.cos(i*5)*6*(1-e);
+  b.style.left=(+b.dataset.x*(1-e)+jx)+'%';b.style.top=(+b.dataset.y*(1-e)+jy)+'%';b.style.width=(23+77*e)+'%';b.style.height=(31+69*e)+'%';b.style.opacity=1-e});
+ flow.style.opacity=e;
+}
+addEventListener('scroll',()=>requestAnimationFrame(pinTick),{passive:true});pinTick();
+
+/* ---------- split-flap ---------- */
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 ';
+document.querySelectorAll('.flap').forEach(f=>{const to=f.dataset.to,from=f.dataset.from.padEnd(to.length);
+ f.setAttribute('aria-label','about 15 minutes');f.innerHTML=[...from].map(c=>`<span aria-hidden="true">${c}</span>`).join('');
+ f.closest('[data-v]').addEventListener('flip',()=>{[...f.children].forEach((sp,i)=>{if(R){sp.textContent=to[i];return}
+  let n=0;const max=8+i*3,tm=setInterval(()=>{sp.textContent=++n>=max?to[i]:AB[Math.random()*AB.length|0];if(n>=max)clearInterval(tm)},55)})},{once:true})});
+
+/* ---------- text roll + magnetic ---------- */
+document.querySelectorAll('nav ul a,.btn').forEach(a=>{const i=a.querySelector('i');const t=[...a.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join(' ');
+ if(!t)return;[...a.childNodes].forEach(n=>{if(n.nodeType===3)n.remove()});a.insertAdjacentHTML('afterbegin',`<span class="roll" aria-hidden="true"><span>${t}</span><span>${t}</span></span>`);a.setAttribute('aria-label',a.getAttribute('aria-label')||t)});
+if(!R&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.btn').forEach(b=>{b.classList.add('mag');
+ b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+ b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+
+/* ---------- reveal footer ---------- */
+const ft=document.getElementById('contact'),mn=document.getElementById('main');
+function fit(){if(getComputedStyle(ft).position==='fixed'&&ft.offsetHeight<innerHeight)mn.style.marginBottom=ft.offsetHeight+'px';else{ft.classList.remove('rev');mn.style.marginBottom=''}}
+fit();addEventListener('resize',fit);
+
+
+/* ---------- scramble "complicated" ---------- */
+const sc=document.getElementById('scr');
+if(!R){const word=sc.textContent,ch='#%&*/<>[]{}=+?~';sc.setAttribute('aria-label',word);let f=0;
+ const tm=setInterval(()=>{f++;sc.textContent=[...word].map((c,i)=>f>12+i*2.2?c:ch[Math.random()*ch.length|0]).join('');if(f>12+word.length*2.2)clearInterval(tm)},45)}
+
+/* ---------- curved wipe + horizontal timeline ---------- */
+const chap=document.getElementById('path'),track=document.getElementById('tl');
+function hz(){
+ const r=chap.getBoundingClientRect(),vh=innerHeight;
+ chap.style.setProperty('--cw',Math.max(0,Math.min(160,(r.top/vh)*220))+'px');
+ if(R||innerWidth<860){track.style.transform='';return}
+ const k=Math.min(1,Math.max(0,-r.top/(r.height-vh))),max=track.scrollWidth-innerWidth+120;
+ track.style.transform=`translateX(${-k*Math.max(0,max)}px)`;
+ prog.style.width=k*100+'%';chs.forEach((c,i)=>c.classList.toggle('lit',k>=i/(chs.length-1)-.05));
+}
+addEventListener('scroll',()=>requestAnimationFrame(hz),{passive:true});hz();
+
+
+/* ---------- recipe board ---------- */
+const rec=[
+ ['THE CRAVING','A founder needed one thing students would actually use.','Big vision, too many ideas, nothing focused yet.'],
+ ['INGREDIENTS','12 long emails. A half-built portal on fake data.','One founder, no PM, and an engineer who stepped back.'],
+ ['THE CALL','Orientation, not measurement.','Agreed in writing. I cut streaks, progress bars and the self-label picker.'],
+ ['PLATING','A live paid course in about 3 months.','Pay, get a welcome email in under 30 seconds, start Module 1. Opened to 10 founding students.','SHIPPED'],
+ ['TASTING NOTES','A student wanted to see what they finished.','The founder agreed to one checkmark per lesson. Small change, real signal.','VALIDATED']];
+const bd=document.getElementById('board');
+bd.innerHTML=rec.map((r,i)=>`<div class="ing" style="--x:${[-40,30,-20,50,-30][i]}px;--y:${[60,-40,80,-30,50][i]}px;--r:${[-9,7,-4,10,-7][i]}deg;transition-delay:${i*90}ms"><small>${r[0]}</small><h4>${r[1]}</h4><p>${r[2]}</p>${r[3]?`<span class="lab">${r[3]}</span>`:''}</div>`).join('');
+bd.classList.add('rv');
+
 /* ---------- reveals + viz triggers ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
  el.classList.add('in');const v=el.dataset.v;
  if(v==='chiro'){[...el.children].forEach((s,i)=>setTimeout(()=>{s.classList.add('on');if(i==5)s.classList.add('done')},R?0:i*380))}
  if(v==='rum')setTimeout(()=>el.classList.add('one'),R?0:900);
  if(v==='chrome'||v==='glyph')el.classList.add('go');
+ if(v==='chrome')setTimeout(()=>el.dispatchEvent(new Event('flip')),R?0:900);
 }),{threshold:.35});
 document.querySelectorAll('.rv,[data-v]').forEach(el=>io.observe(el));
 }

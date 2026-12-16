@@ -20,9 +20,14 @@ Status: **direction draft, waiting on Oliver's OK.** Prototype: `prototype/index
 ## MOTION RULES
 - **EASE:** `cubic-bezier(.2,.7,.1,1)`, 0.6–1.1s for reveals, 0.2–0.3s for hover.
 - **ONLY ANIMATE:** transform and opacity (plus canvas). No layout-shifting animation.
-- **MOMENTS:** hero settle (load + cursor), headline line-reveal, sticky stacked cards, one small diagram per case, timeline progress line, words lighting up on scroll.
+- **MOMENTS (Dec 16, picked from Oliver's 19-effects list):** stacking cards, scroll text reveal, pinning + scrollytelling (RUM story), split-flap (Chrome "hours → 15 min"), horizontal scroll (timeline, desktop), curved wipe (dark → paper), magnetic buttons, text roll on hover, reveal footer. Plus: hero dots settle, "complicated" letters scramble then resolve.
+- **SKIPPED:** holographic card, liquid metal, CRT, image trail, cover flow, dock magnification (gimmicky or off-theme). Hover image reveal + image sequence wait for real screenshots.
 - **REDUCED MOTION:** `prefers-reduced-motion` = everything shows in its final state, no canvas loop, no marquee, no sticky stack.
 - **PERFORMANCE:** one canvas, rAF only, passive scroll listener, no heavy libraries.
+
+## COOKING LAYER (Dec 16, draft)
+- Oliver loves cooking + design. Theme: **mise en place**, prep everything, then cook.
+- Case studies read as a recipe, mapped to Maggie's shape: CRAVING (stakes) → INGREDIENTS (team, constraints) → THE CALL → PLATING (labeled outcome) → TASTING NOTES (signal + reflection). No step-by-step process.
 
 ## CONTENT RULES
 - Every outcome labeled: **SHIPPED / VALIDATED / IN PROGRESS / CONCEPT**.
