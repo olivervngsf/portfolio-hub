@@ -9,7 +9,17 @@ Status: **direction draft, waiting on Oliver's OK.** Prototype: `prototype/index
 - The site *shows* it: things start messy and settle into order (hero dots, panels folding into one flow, a long bar shrinking).
 - Motion explains. It never just decorates.
 
-## LOOK
+## IDENTITY v2 (Dec 28, proposed, waiting on Oliver's pick)
+Oliver likes navy, matched with *A Dictionary of Color Combinations*. Compare options in [identity/index.html](identity/index.html). If he says yes, this replaces COLOR and TYPE in LOOK below.
+- **RECOMMENDED COLOR, No. 141:** Dark Tyrian Blue `#12354e` (hero, text), Orange `#f37420` (button, one highlight per screen), Yellow Green `#afd472` (full-width bands), white for reading.
+- **OTHER COLORS:** No. 179 (`#1c4286` `#dd4027` `#f3a257`), No. 279 (`#12354e` `#bb7125` `#eea78c` `#c2ae93`).
+- **RECOMMENDED TYPE:** Archivo. Headlines 800 at 122% width, body 400 to 600 at normal width. "Complicated" opens from narrow to wide on load.
+- **OTHER TYPE:** Hepta Slab + Work Sans, Young Serif + Instrument Sans.
+- **LOGO:** keep it on white. Its dark reds get lost on navy.
+- **TEXT ON ORANGE:** near-black `#06131d`, not white (white is only 2.9 to 1).
+- **COOKING LINK:** projects sit in a labeled prep tray.
+
+## LOOK (current prototype)
 - **GROUND:** near-black `#0c0c0b`, warm paper `#f3efe7` for reading sections.
 - **ACCENT:** orange `#ff5b22`, matches the logo. One accent only.
 - **CASE CARDS:** each project gets its own flat color field (ChiroTrack orange, RUM navy, Chrome sand, Data Viz sage, PolishOS plum).
