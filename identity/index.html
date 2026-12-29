@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navy color map</title>
+<meta name="claude:search" content="A navy color map for a product designer's portfolio, built from the Japanese book A Dictionary of Color Combinations. A person picks a navy, sees every book combination that contains it, then tries palettes and font pairs on a sample home page with a chef's prep tray, and reads color roles and contrast. Brand identity and style guide explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Hepta+Slab:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d2b);--ink:light-dark(#12354e,#eef3f5);--mute:light-dark(#4b6273,#a9bac6);--line:light-dark(#ccd6dc,#2b4558)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;font-stretch:118%;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:800;font-stretch:112%;letter-spacing:-.015em}
+.lede{color:var(--mute);max-width:62ch;margin-top:14px}
+.block{padding-block:clamp(40px,6vw,72px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f37420;outline-offset:3px}
+
+/* choosers */
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pick button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 16px 8px 8px;background:none;border:2px solid var(--line);text-align:left;line-height:1.25}
+.pick button[aria-pressed=true]{border-color:var(--ink)}
+.pick i{display:flex;width:52px;height:36px;flex:none}.pick i b{flex:1}
+.pick span{font-weight:700}.pick small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+
+/* book combinations */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:32px 24px;margin-top:32px}
+.co .sw{display:grid;grid-template-columns:1.15fr 1fr;height:148px}
+.co .sw div{display:grid}
+.co h3{font-size:16px;font-weight:700;margin:10px 0 2px}
+.co ul{list-style:none;margin:0;padding:0;font-size:14px}
+.co li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
+.co li button{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;padding:9px 0;min-height:44px;align-items:center;text-align:left}
+.co li code{font:inherit;font-variant-numeric:tabular-nums;color:var(--mute)}
+.co em{font-style:normal;font-weight:700;background:#afd472;color:#12354e;padding:1px 7px;margin-left:6px;font-size:13px}
+
+/* home page preview */
+.site{container-type:inline-size;background:#fff;color:var(--n);font-family:var(--bf);color-scheme:light}
+.site .in{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4cqi,40px)}
+.site .nav{display:flex;align-items:center;gap:12px;height:68px;font-weight:700}
+.site .nav img{height:36px}.site .nav span:last-child{margin-left:auto}
+.hd{font-family:var(--hf);font-weight:var(--hw);letter-spacing:var(--ht);line-height:1.04;font-stretch:var(--hs)}
+.hero{background:var(--n);color:#fff;padding:clamp(36px,6cqi,80px) 0}
+.hero .in{display:grid;gap:40px;align-items:center}
+.hero .hd{font-size:calc(var(--hz)*clamp(38px,11.4cqi,66px))}
+.hero .hd span{display:block;white-space:nowrap}
+.hero p{max-width:44ch;margin-top:22px;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btns b{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;font-size:19px;font-weight:700}
+.btns .p{background:var(--p);color:var(--pt)}.btns .s{box-shadow:inset 0 0 0 2px #fff}
+.tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1cqi,12px);background:#cfd6d8;padding:clamp(6px,1cqi,12px)}
+.pan{position:relative;aspect-ratio:.86;overflow:hidden;background:var(--c)}
+.pan svg{position:absolute;inset:0;width:100%;height:100%}
+.pan b{position:absolute;left:0;right:0;bottom:12%;background:#fff;color:var(--n);font-size:clamp(13px,1.3cqi,15px);line-height:1.2;padding:6px 8px;font-weight:700}
+.pan b small{display:block;font-size:13px;font-weight:400}
+@container(min-width:860px){.hero .in{grid-template-columns:1.12fr 1fr}.hero .hd{font-size:calc(var(--hz)*clamp(40px,5.6cqi,74px))}.case .in{grid-template-columns:1.1fr 1fr;align-items:center}}
+.case{padding:clamp(36px,5.5cqi,72px) 0;background:var(--l);color:var(--n)}
+.case .in{display:grid;gap:32px}
+.case .hd{font-size:calc(var(--hz)*clamp(30px,4cqi,50px));line-height:1.08}
+.case p{margin-top:16px;max-width:50ch}
+.lab{font-weight:700;margin:0 0 14px!important}
+.case.w{background:#fff}
+.bars{display:grid;gap:18px;font-weight:600}
+.bars i{display:block;height:34px;margin-top:6px;background:var(--n)}.bars .a i{background:var(--p);width:12%}
+.rec{display:grid;gap:0}
+.rec div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:16px;padding:14px 0;border-top:2px solid var(--n)}
+.rec b{font-weight:700}
+.motion .pan{animation:set .9s cubic-bezier(.2,.7,.1,1) backwards;animation-delay:calc(var(--i)*70ms)}
+@keyframes set{from{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.motion.wide #cx{animation:open 1.5s cubic-bezier(.2,.7,.1,1) .2s backwards}
+@keyframes open{from{font-stretch:62%}}
+@media(prefers-reduced-motion:reduce){.motion .pan,.motion #cx{animation:none!important}}
+
+/* roles */
+.roles{display:grid;margin-top:28px}
+.roles div{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.6fr);gap:18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.roles i{height:52px;border:1px solid var(--line)}
+.roles b{display:block}.roles span{color:var(--mute);font-size:15px}
+.type{display:grid;gap:8px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:28px}
+.type p{color:var(--mute)}.type .hd{font-size:40px;color:var(--ink)}.type .bd{font-family:var(--bf);color:var(--ink);font-size:17px}
+.note{color:var(--mute);font-size:14px;max-width:75ch}
+.note a{color:inherit}
+@media(max-width:600px){.roles div{grid-template-columns:44px minmax(0,1fr)}.roles div span{grid-column:2}}
+</style>
+</head>
+<body>
+<header class="wrap block" style="padding-bottom:0">
+ <h1>Navy and what goes with it</h1>
+ <p class="lede">Every combination here comes from A Dictionary of Color Combinations, the book in your screenshot. Pick a navy to see its partners. Tap a color to copy its hex.</p>
+ <div class="pick" id="navies" role="group" aria-label="Pick a navy"></div>
+ <p class="note" id="said" role="status" style="margin-top:14px;min-height:1.6em"></p>
+</header>
+<section class="wrap" aria-label="Combinations"><div class="map" id="map" style="margin-top:8px"></div></section>
+
+<section class="wrap block" style="padding-bottom:28px">
+ <h2>Try it on your home page</h2>
+ <p class="lede">Color and fonts switch separately, so mix them. The prep tray is the cooking link: each project sits in its own labeled pan, like a cook's station.</p>
+ <div class="pick" id="pals" role="group" aria-label="Palette"></div>
+ <div class="pick" id="fonts" role="group" aria-label="Fonts" style="margin-top:12px"></div>
+</section>
+<section class="site" id="site" aria-label="Home page sample">
+ <div class="in nav"><img id="logo" alt="" src="data:image/svg+xml;base64,PHN2ZyBhcmlhLWhpZGRlbj0idHJ1ZSIgd2lkdGg9IjM0cHgiIGhlaWdodD0iNDhweCIgdmlld0JveD0iMCAwIDM0IDQ4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPjxkZWZzPjxwYXRoIGQ9Ik0wLjY1Niw0LjA2NiBDMC42NDYsNC4wNzkgMC42MzYsNC4wOTIgMC42MjUsNC4xMDYgTDUuNDYyLDkuNzU1IEwyMS45OTIsMS42NDcgQzE5LjEyOSwwLjY4MiAxNi4yMTksMC4yMTIgMTMuNDAzLDAuMjEyIEM4LjY3NCwwLjIxMiA0LjIwNywxLjUzNiAwLjY1Niw0LjA2NiBaIiBpZD0icGF0aC0xIj48L3BhdGg+PHBhdGggZD0iTTAuNDYyLDguNzU1IEwxMy41OTQsMTQuNTEzIEwyMC43MDYsMi4xOTYgQzE5LjQ1OCwxLjU3IDE4LjE4OSwxLjA0NiAxNi45MSwwLjYxOSBMMC40NjIsOC43NTUgWiIgaWQ9InBhdGgtMyI+PC9wYXRoPjxwYXRoIGQ9Ik0zLjYwMyw1LjU5IEMyLjA2Myw4Ljc2NiAxLjE5OCwxMC44MDMgMC43ODgsMTQuNjY2IEwxMC40NjIsNS43NTUgTDYuMzk4LDAuOTgyIEM1LjE4MSwyLjUxOSA0LjUzMiwzLjY3MyAzLjYwMyw1LjU5IFoiIGlkPSJwYXRoLTUiPjwvcGF0aD48cGF0aCBkPSJNMC4wOTksOS4xODUgQy0wLjA5MywxNC43NDUgMi4xMTcsMjAuNTI1IDYuMjY0LDI1LjIzMSBMMTIuNDYyLDAuNzU1IEwwLjA5OSw5LjE4NSBaIiBpZD0icGF0aC03Ij48L3BhdGg+PHBhdGggZD0iTTguMDE0LDE2LjE3OCBMMTMuNjMsNi40NTIgQzQuODUyLDIuNjU0IDAuNDYyLDAuNzU1IDAuNDYyLDAuNzU1IEMxLjExMywyLjIgMy42MzEsNy4zNDEgOC4wMTQsMTYuMTc4IFoiIGlkPSJwYXRoLTkiPjwvcGF0aD48cGF0aCBkPSJNMC4yMywyNS4xOTIgQzEuODQ4LDI3LjAzNiAzLjc2MiwyOC43MTUgNS45NDYsMzAuMTU1IEwxNCwxNi4yMDUgQzkuODQ2LDcuNjg3IDYuNDYyLDAuNzU1IDYuNDYyLDAuNzU1IEwwLjIzLDI1LjE5MiBaIiBpZD0icGF0aC0xMSI+PC9wYXRoPjxwYXRoIGQ9Ik0wLjQwNCwxMi43MDIgQzQuMzg0LDE0LjQxNCA4LjU4OSwxNC43NTYgMTIuMjc3LDEzLjg2MSBDMTIuODQ3LDYuMzc2IDEzLjI0NSwwLjgxNSAxMy4yNDUsMC44MTUgTDAuNDA0LDEyLjcwMiBaIiBpZD0icGF0aC0xMyI+PC9wYXRoPjxwYXRoIGQ9Ik00LjMxMSw5LjIzIEM0Ljg4Myw4LjQxMSA1LjQxLDcuNTI0IDUuODc3LDYuNTY2IEM2LjU2NSw1LjE1NCA3LjA5MSwzLjY4OCA3LjQ2LDIuMTk2IEwwLjI0NSwwLjgxNSBDMC4yNzMsMC44NzQgMS42MjksMy42NzkgNC4zMTEsOS4yMyBaIiBpZD0icGF0aC0xNSI+PC9wYXRoPjxwYXRoIGQ9Ik0wLjc0OSw0LjU5OSBMMi4yNDUsMTQuODE1IEwxMS42MjQsMTcuNTM2IEMxMi44NjcsMTEuMzUgOS42NTksNC4zNDYgMy4zMSwwLjE2MyBMMC43NDksNC41OTkgWiIgaWQ9InBhdGgtMTciPjwvcGF0aD48cG9seWdvbiBpZD0icGF0aC0xOSIgcG9pbnRzPSIwLjYzMiAxMS4xOTYgOC4yNDUgMTAuODE1IDYuNzQ4IDAuNjAyIj48L3BvbHlnb24+PHBvbHlnb24gaWQ9InBhdGgtMjEiIHBvaW50cz0iMC43NTMgMC41OTEgMi4yNzUgMTAuODE0IDAuNzU1IDAuNTg4Ij48L3BvbHlnb24+PHBhdGggZD0iTTYuNzE5LDEuMDQ0IEwwLjI4OCwxMi4xODMgQzAuNjU3LDEyLjM2OCAxLjAyOSwxMi41NDEgMS40MDQsMTIuNzAyIEwxNC4yNDUsMC44MTUgTDYuNzE5LDEuMDQ0IFoiIGlkPSJwYXRoLTIzIj48L3BhdGg+PHBhdGggZD0iTTAuODc4LDEzLjk1MyBDMS44LDEzLjc1MyAyLjY5MywxMy40NzcgMy41NDUsMTMuMTI3IEM0LjkzNywxMi4wODcgNi4yMDksMTAuNzc3IDcuMzA2LDkuMjA4IEwzLjU0MywyLjY2MSBMMi4yNDUsMC44MTQgQzIuMjQ1LDAuODE0IDEuNTA4LDYuMDE5IDAuODc4LDEzLjk1MyBaIiBpZD0icGF0aC0yNSI+PC9wYXRoPjwvZGVmcz48ZyBpZD0iUGFnZS0xIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjc1MDAwMCwgMC40Mjg3MTEpIj48ZyBpZD0iR3JvdXAtMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNy4wMDAwMDAsIDAuMjI5MTAwKSI+PG1hc2sgaWQ9Im1hc2stMiIgZmlsbD0id2hpdGUiPjx1c2UgeGxpbms6aHJlZj0iI3BhdGgtMSI+PC91c2U+PC9tYXNrPjxnIGlkPSJDbGlwLTIiPjwvZz48cG9seWdvbiBpZD0iRmlsbC0xIiBmaWxsPSIjQTMyRjFGIiBtYXNrPSJ1cmwoI21hc2stMikiIHBvaW50cz0iLTQuMzc1IDE0Ljc1NSAzMi40MzEgMTQuNzU1IDMyLjQzMSAtOS4yMjkgLTQuMzc1IC05LjIyOSI+PC9wb2x5Z29uPjwvZz48ZyBpZD0iR3JvdXAtNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwMDAwLCAxLjIyOTEwMCkiPjxtYXNrIGlkPSJtYXNrLTQiIGZpbGw9IndoaXRlIj48dXNlIHhsaW5rOmhyZWY9IiNwYXRoLTMiPjwvdXNlPjwvbWFzaz48ZyBpZD0iQ2xpcC01Ij48L2c+PHBvbHlnb24gaWQ9IkZpbGwtNCIgZmlsbD0iI0I3MzgxRiIgbWFzaz0idXJsKCNtYXNrLTQpIiBwb2ludHM9Ii00LjUzNyAyMC4yIDI4LjMwNSAyMC4yIDI4LjMwNSAtNy4xNDUgLTQuNTM3IC03LjE0NSI+PC9wb2x5Z29uPjwvZz48ZyBpZD0iR3JvdXAtOSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4wMDAwMDAsIDQuMjI5MTAwKSI+PG1hc2sgaWQ9Im1hc2stNiIgZmlsbD0id2hpdGUiPjx1c2UgeGxpbms6aHJlZj0iI3BhdGgtNSI+PC91c2U+PC9tYXNrPjxnIGlkPSJDbGlwLTgiPjwvZz48cG9seWdvbiBpZD0iRmlsbC03IiBmaWxsPSIjOTcyOTFGIiBtYXNrPSJ1cmwoI21hc2stNikiIHBvaW50cz0iLTQuMjEyIDE5LjY2NiAxNS40NjIgMTkuNjY2IDE1LjQ2MiAtNC4wMTkgLTQuMjEyIC00LjAxOSI+PC9wb2x5Z29uPjwvZz48ZyBpZD0iR3JvdXAtMTIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAwMDAwLCA5LjIyOTEwMCkiPjxtYXNrIGlkPSJtYXNrLTgiIGZpbGw9IndoaXRlIj48dXNlIHhsaW5rOmhyZWY9IiNwYXRoLTciPjwvdXNlPjwvbWFzaz48ZyBpZD0iQ2xpcC0xMSI+PC9nPjxwb2x5Z29uIGlkPSJGaWxsLTEwIiBmaWxsPSIjQjkzODFGIiBtYXNrPSJ1cmwoI21hc2stOCkiIHBvaW50cz0iLTkgMzQgMTcuNDYyIDM0IDE3LjQ2MiAtNC4yNDUgLTkgLTQuMjQ1Ij48L3BvbHlnb24+PC9nPjxnIGlkPSJHcm91cC0xNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIuMDAwMDAwLCA5LjIyOTEwMCkiPjxtYXNrIGlkPSJtYXNrLTEwIiBmaWxsPSJ3aGl0ZSI+PHVzZSB4bGluazpocmVmPSIjcGF0aC05Ij48L3VzZT48L21hc2s+PGcgaWQ9IkNsaXAtMTQiPjwvZz48cG9seWdvbiBpZD0iRmlsbC0xMyIgZmlsbD0iI0IzMzUxRiIgbWFzaz0idXJsKCNtYXNrLTEwKSIgcG9pbnRzPSItNC41MzcgMjMuOTc1IDIwLjE3NiAyMy45NzUgMjAuMTc2IC00LjI0NSAtNC41MzcgLTQuMjQ1Ij48L3BvbHlnb24+PC9nPjxnIGlkPSJHcm91cC0xOCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi4wMDAwMDAsIDkuMjI5MTAwKSI+PG1hc2sgaWQ9Im1hc2stMTIiIGZpbGw9IndoaXRlIj48dXNlIHhsaW5rOmhyZWY9IiNwYXRoLTExIj48L3VzZT48L21hc2s+PGcgaWQ9IkNsaXAtMTciPjwvZz48cG9seWdvbiBpZD0iRmlsbC0xNiIgZmlsbD0iI0M4M0YxRiIgbWFzaz0idXJsKCNtYXNrLTEyKSIgcG9pbnRzPSItNS43MjYgNDEuNTQxIDIwLjMzMSA0MS41NDEgMjAuMzMxIC00LjI0NSAtNS43MjYgLTQuMjQ1Ij48L3BvbHlnb24+PC9nPjxnIGlkPSJHcm91cC0yMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi4wMDAwMDAsIDMzLjIyOTEwMCkiPjxtYXNrIGlkPSJtYXNrLTE0IiBmaWxsPSJ3aGl0ZSI+PHVzZSB4bGluazpocmVmPSIjcGF0aC0xMyI+PC91c2U+PC9tYXNrPjxnIGlkPSJDbGlwLTIwIj48L2c+PHBvbHlnb24gaWQ9IkZpbGwtMTkiIGZpbGw9IiNGODc2MzIiIG1hc2s9InVybCgjbWFzay0xNCkiIHBvaW50cz0iLTYuNjc2IDIyIDE4LjI0NCAyMiAxOC4yNDQgLTQuMTg1IC02LjY3NiAtNC4xODUiPjwvcG9seWdvbj48L2c+PGcgaWQ9Ikdyb3VwLTI0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOS4wMDAwMDAsIDMzLjIyOTEwMCkiPjxtYXNrIGlkPSJtYXNrLTE2IiBmaWxsPSJ3aGl0ZSI+PHVzZSB4bGluazpocmVmPSIjcGF0aC0xNSI+PC91c2U+PC9tYXNrPjxnIGlkPSJDbGlwLTIzIj48L2c+PHBvbHlnb24gaWQ9IkZpbGwtMjIiIGZpbGw9IiNEODUzMzIiIG1hc2s9InVybCgjbWFzay0xNikiIHBvaW50cz0iLTQuNzU2IDE0LjIzIDEyLjQ2IDE0LjIzIDEyLjQ2IC00LjE4NiAtNC43NTYgLTQuMTg2Ij48L3BvbHlnb24+PC9nPjxnIGlkPSJHcm91cC0yNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcuMDAwMDAwLCAxOS4yMjkxMDApIj48bWFzayBpZD0ibWFzay0xOCIgZmlsbD0id2hpdGUiPjx1c2UgeGxpbms6aHJlZj0iI3BhdGgtMTciPjwvdXNlPjwvbWFzaz48ZyBpZD0iQ2xpcC0yNiI+PC9nPjxwb2x5Z29uIGlkPSJGaWxsLTI1IiBmaWxsPSIjRDE1NzJFIiBtYXNrPSJ1cmwoI21hc2stMTgpIiBwb2ludHM9Ii00Ljc2IDIyLjk0OCAxOC41MDcgMjIuOTQ4IDE4LjUwNyAtOS45MTkgLTQuNzYgLTkuOTE5Ij48L3BvbHlnb24+PC9nPjxnIGlkPSJHcm91cC0zMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEuMDAwMDAwLCAyMy4yMjkxMDApIj48bWFzayBpZD0ibWFzay0yMCIgZmlsbD0id2hpdGUiPjx1c2UgeGxpbms6aHJlZj0iI3BhdGgtMTkiPjwvdXNlPjwvbWFzaz48ZyBpZD0iQ2xpcC0yOSI+PC9nPjxwb2x5Z29uIGlkPSJGaWxsLTI4IiBmaWxsPSIjRTI1RDMyIiBtYXNrPSJ1cmwoI21hc2stMjApIiBwb2ludHM9Ii01LjY1MiAxNi4yNTkgMTMuMjQ0IDE2LjI1OSAxMy4yNDQgLTcuODcxIC01LjY1MiAtNy44NzEiPjwvcG9seWdvbj48L2c+PGcgaWQ9Ikdyb3VwLTMzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNy4wMDAwMDAsIDIzLjIyOTEwMCkiPjxtYXNrIGlkPSJtYXNrLTIyIiBmaWxsPSJ3aGl0ZSI+PHVzZSB4bGluazpocmVmPSIjcGF0aC0yMSI+PC91c2U+PC9tYXNrPjxnIGlkPSJDbGlwLTMyIj48L2c+PHBvbHlnb24gaWQ9IkZpbGwtMzEiIGZpbGw9IiNFMkE4NDAiIG1hc2s9InVybCgjbWFzay0yMikiIHBvaW50cz0iLTQuNzYxIDE1LjgxNCA3LjI3NiAxNS44MTQgNy4yNzYgLTcuODczIC00Ljc2MSAtNy44NzMiPjwvcG9seWdvbj48L2c+PGcgaWQ9Ikdyb3VwLTM2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LjAwMDAwMCwgMzMuMjI5MTAwKSI+PG1hc2sgaWQ9Im1hc2stMjQiIGZpbGw9IndoaXRlIj48dXNlIHhsaW5rOmhyZWY9IiNwYXRoLTIzIj48L3VzZT48L21hc2s+PGcgaWQ9IkNsaXAtMzUiPjwvZz48cG9seWdvbiBpZD0iRmlsbC0zNCIgZmlsbD0iI0VDNjczMiIgbWFzaz0idXJsKCNtYXNrLTI0KSIgcG9pbnRzPSItNi4wNTIgMTkuNjI3IDE5LjI0NSAxOS42MjcgMTkuMjQ1IC00LjE4NSAtNi4wNTIgLTQuMTg1Ij48L3BvbHlnb24+PC9nPjxnIGlkPSJHcm91cC0zOSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTcuMDAwMDAwLCAzMy4yMjkxMDApIj48bWFzayBpZD0ibWFzay0yNiIgZmlsbD0id2hpdGUiPjx1c2UgeGxpbms6aHJlZj0iI3BhdGgtMjUiPjwvdXNlPjwvbWFzaz48ZyBpZD0iQ2xpcC0zOCI+PC9nPjxwb2x5Z29uIGlkPSJGaWxsLTM3IiBmaWxsPSIjRUU2OTMyIiBtYXNrPSJ1cmwoI21hc2stMjYpIiBwb2ludHM9Ii00LjE4NSAxOS43NTkgMTIuMzA2IDE5Ljc1OSAxMi4zMDYgLTQuMTg2IC00LjE4NSAtNC4xODYiPjwvcG9seWdvbj48L2c+PC9nPjwvZz48L3N2Zz4="><span>Oliver Nguyen</span><span>Resume</span></div>
+ <div class="hero"><div class="in">
+  <div><h3 class="hd"><span>I make</span><span id="cx">complicated</span><span>systems simple.</span></h3>
+  <p>I designed observability tools at Splunk for five years. Now I partner with founders to ship first products, and I build with AI myself.</p>
+  <div class="btns"><b class="p">See the work</b><b class="s">Get my resume</b></div></div>
+  <div class="tray" id="tray"></div>
+ </div></div>
+ <div class="case"><div class="in">
+  <div><p class="lab">Chrome Importer, shipped at Splunk</p><h3 class="hd">Cut browser-test setup from hours to about 15 minutes.</h3>
+  <p>Record in Chrome, import, done. It opened test creation to people who don't write code.</p></div>
+  <div class="bars"><div>Before, scripted by hand: hours<i></i></div><div class="a">After, record and import: about 15 min<i></i></div></div>
+ </div></div>
+ <div class="case w"><div class="in">
+  <div><p class="lab">ChiroTrack, shipped 2026</p><h3 class="hd">How I cook up a product</h3><p>Prep everything, pick what matters, plate it, taste, adjust.</p></div>
+  <div class="rec"><div><b>Craving</b><span>A founder with too many ideas and no product yet</span></div><div><b>The call</b><span>One rule: orientation, not measurement</span></div><div><b>Plating</b><span>Paid course live, opened to 10 founding students</span></div></div>
+ </div></div>
+</section>
+
+<section class="wrap block">
+ <h2>Where each color goes</h2>
+ <div class="roles" id="roles"></div>
+ <h2 style="margin-top:56px">The fonts</h2>
+ <div class="type" id="type"></div>
+ <p class="note" style="margin-top:56px">Combination numbers and hex values come from the open dataset <a href="https://github.com/mattdesl/dictionary-of-colour-combinations">dictionary-of-colour-combinations</a>. Its hex values are converted from the book's print inks, so your printed copy will look a little different. White is added for reading space and isn't part of the book's sets.</p>
+</section>
+<script>
+{
+const NAVY=[{"name":"Deep Indigo","hex":"#051230","sets":[{"k":6,"c":[["Grenadine Pink","#f48067"]]},{"k":28,"c":[["Madder Brown","#762c19"]]},{"k":139,"c":[["Salvia Blue","#97acc8"],["Neutral Gray","#b6bfc1"]]},{"k":155,"c":[["Jasper Red","#eb5324"],["Benzol Green","#00978d"]]},{"k":182,"c":[["Raw Sienna","#bb7125"],["Vandyke Brown","#4b3317"]]},{"k":211,"c":[["Apricot Orange","#f68c50"],["Olive Yellow","#a6a159"]]},{"k":232,"c":[["Carmine","#cc1236"],["Pinkish Cinnamon","#eeb480"]]}]},{"name":"Dark Tyrian Blue","hex":"#12354e","sets":[{"k":2,"c":[["Yellow Orange","#f99d1b"]]},{"k":60,"c":[["Pale Lemon Yellow","#ffefae"]]},{"k":67,"c":[["Olympic Blue","#5a82b3"]]},{"k":119,"c":[["Light Glaucous Blue","#a5c8d1"]]},{"k":141,"c":[["Orange","#f37420"],["Yellow Green","#afd472"]]},{"k":245,"c":[["Carmine Red","#a62c37"],["Oil Green","#819238"],["Slate Color","#34454c"]]},{"k":279,"c":[["Raw Sienna","#bb7125"],["Vinaceous Cinnamon","#eea78c"],["Ecru","#c2ae93"]]}]},{"name":"Deep Lyons Blue","hex":"#1c4286","sets":[{"k":22,"c":[["Yellow","#fff200"]]},{"k":38,"c":[["Diamine Green","#1a7444"]]},{"k":101,"c":[["Cameo Pink","#e0b3b6"]]},{"k":126,"c":[["Ivory Buff","#ebd3a2"],["Yellow Ocher","#e2b540"]]},{"k":179,"c":[["Red Orange","#dd4027"],["Golden Yellow","#f3a257"]]},{"k":199,"c":[["Ochre Red","#ab544d"],["Light Brownish Olive","#806e4b"]]},{"k":236,"c":[["Khaki","#bc892b"],["Purple Drab","#84565b"]]},{"k":247,"c":[["Raw Sienna","#bb7125"],["Apricot Yellow","#ffdd00"],["Benzol Green","#00978d"]]},{"k":314,"c":[["Eosine Pink","#f37f94"],["Hay's Russet","#793327"],["Dusky Madder Violet","#4e1d4c"]]},{"k":344,"c":[["Cinnamon Buff","#fdc57e"],["Aconite Violet","#a36aa5"],["Black","#111314"]]}]}];
+const $=i=>document.getElementById(i);
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const PAL=[
+ {k:141,name:'Carrot and scallion',n:['Dark Tyrian Blue','#12354e'],p:['Orange','#f37420'],l:['Yellow Green','#afd472'],why:'Best match for your logo orange'},
+ {k:179,name:'Chili and egg yolk',n:['Deep Lyons Blue','#1c4286'],p:['Red Orange','#dd4027'],l:['Golden Yellow','#f3a257'],why:'Brightest and loudest'},
+ {k:279,name:'Cinnamon and shrimp',n:['Dark Tyrian Blue','#12354e'],p:['Raw Sienna','#bb7125'],l:['Vinaceous Cinnamon','#eea78c'],e:['Ecru','#c2ae93'],why:'Warmest and calmest'}];
+const FONT=[
+ {name:'Archivo',hf:'Archivo',bf:'Archivo',hw:800,hs:'122%',ht:'-.025em',hz:.84,why:'One family, stretches wide',t:'Archivo in two widths',d:'One font that stretches. "Complicated" starts squeezed and opens up, so the type itself acts out your line.',r:'Headlines: wide, 800. Body: normal width, 400 to 600.'},
+ {name:'Hepta Slab + Work Sans',hf:'Hepta Slab',bf:'Work Sans',hw:800,hs:'100%',ht:'-.035em',hz:.86,why:'Sturdy, like a food tin',t:'Hepta Slab with Work Sans',d:'Chunky and friendly, like lettering on a tin. Reads more brand than software.',r:'Headlines: Hepta Slab 800. Body: Work Sans 400 to 600.'},
+ {name:'Young Serif + Instrument Sans',hf:'Young Serif',bf:'Instrument Sans',hw:400,hs:'100%',ht:'-.015em',hz:1,why:'Warm, like a cookbook',t:'Young Serif with Instrument Sans',d:'A cookbook feel. Warmest of the three, and the least technical.',r:'Headlines: Young Serif 400. Body: Instrument Sans 400 to 600.'}];
+const picks=PAL.map(p=>p.k);
+let N=1,P=0,F=0;
+
+const btn=(on,sw,a,b)=>`<button type="button" aria-pressed="${on}">${sw}<span>${a}<small>${b}</small></span></button>`;
+const strip=a=>`<i>${a.map(h=>`<b style="background:${h}"></b>`).join('')}</i>`;
+function wire(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...$(id).children].indexOf(b);fn(i);$(id).children[i].focus()})}
+function drawMap(){
+ $('navies').innerHTML=NAVY.map((n,i)=>btn(i===N,strip([n.hex]),n.name,`${n.hex}, ${n.sets.length} combinations`)).join('');
+ const n=NAVY[N];
+ $('map').innerHTML=n.sets.map(s=>`<article class="co"><div class="sw" aria-hidden="true"><div style="background:${n.hex}"></div><div>${s.c.map(c=>`<div style="background:${c[1]}"></div>`).join('')}</div></div><h3>No. ${s.k}${picks.includes(s.k)?'<em>Shown below</em>':''}</h3><ul>${s.c.map(c=>`<li><button type="button" data-h="${c[1]}">${c[0]}<code>${c[1]}</code></button></li>`).join('')}</ul></article>`).join('');
+}
+$('map').addEventListener('click',async e=>{const b=e.target.closest('[data-h]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.h);$('said').textContent='Copied '+b.dataset.h;const c=b.querySelector('code');c.textContent='Copied';setTimeout(()=>c.textContent=b.dataset.h,1200)}catch{$('said').textContent='Copy is blocked here. The hex is '+b.dataset.h}});
+
+const rnd=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const at=[[22,20],[58,14],[82,34],[36,46],[68,54],[14,68],[50,78],[86,80],[28,96],[66,102]];
+const ART={
+ coin:f=>at.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="15" fill="${f[0]}" stroke="${f[1]}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${f[1]}" stroke-width="2"/>`).join(''),
+ ring:f=>at.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${9+i%3*3}" fill="none" stroke="${f[0]}" stroke-width="5"/>`).join(''),
+ wedge:f=>at.map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*47})"><path d="M-17 0A17 17 0 0 0 17 0Z" fill="${f[0]}"/><path d="M-12 1A12 12 0 0 0 12 1Z" fill="${f[1]}"/></g>`).join(''),
+ stick:f=>rnd(13,i=>`<rect x="${-8+i*9}" y="${-6+i%3*7}" width="6" height="118" rx="3" fill="${f[i%2]}" transform="rotate(${i%2?5:-4} 50 58)"/>`),
+ leaf:f=>at.map(([x,y],i)=>`<path transform="translate(${x} ${y}) rotate(${i*61})" d="M-18 0Q0-15 18 0Q0 15-18 0Z" fill="${f[i%2]}"/>`).join(''),
+ none:()=>''};
+function site(){
+ const p=PAL[P],f=FONT[F],n=p.n[1],o=p.p[1],l=p.l[1],s=$('site').style,e=p.e?p.e[1]:'#ffffff';
+ const pt=cr('#ffffff',o)>cr('#06131d',o)?'#ffffff':'#06131d';
+ const v={'--n':n,'--p':o,'--l':l,'--pt':pt,'--hf':`"${f.hf}",Georgia,sans-serif`,'--bf':`"${f.bf}",system-ui,sans-serif`,'--hw':f.hw,'--hs':f.hs,'--ht':f.ht,'--hz':f.hz};
+ for(const k in v){s.setProperty(k,v[k]);$('type').style.setProperty(k,v[k])}
+ const pans=[['ChiroTrack','Shipped','coin',l,[o,n]],['Tag Spotlight','Validated','ring',n,[l]],['Chrome Importer','Shipped','wedge',o,[n,l]],['Data Viz','Shipped','stick',e,[o,n]],['PolishOS','In progress','leaf',o,[l,e]],["What's next",'Room for one more','none',n,[]]];
+ $('tray').innerHTML=pans.map((a,i)=>`<div class="pan" style="--c:${a[3]};--i:${i};--x:${[-60,20,70,-80,10,60][i]}px;--y:${[-50,-80,-30,60,90,50][i]}px;--r:${[-14,9,17,12,-10,-18][i]}deg"><svg viewBox="0 0 100 116" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${ART[a[2]](a[4])}</svg><b>${a[0]}<small>${a[1]}</small></b></div>`).join('');
+ const st=$('site');st.classList.remove('motion','wide');void st.offsetWidth;st.classList.add('motion');if(F===0)st.classList.add('wide');
+ $('pals').innerHTML=PAL.map((q,i)=>btn(i===P,strip([q.n[1],q.p[1],q.l[1]]),q.name,`No. ${q.k}. ${q.why}`)).join('');
+ $('fonts').innerHTML=FONT.map((q,i)=>btn(i===F,`<i style="align-items:center;justify-content:center;font:${q.hw} 24px '${q.hf}'">Aa</i>`,q.name,q.why)).join('');
+ const r=x=>x.toFixed(1)+' to 1';
+ const rows=[[p.n,'Main color. Hero, headlines, all body text on light.',`White text on it: ${r(cr('#ffffff',n))}`],[p.p,'The pop. Main button and one highlight per screen, never small text.',`Button text on it: ${r(cr(pt,o))}`],[p.l,'Second field. Full-width bands behind case studies.',`Navy text on it: ${r(cr(n,l))}`]];
+ if(p.e)rows.push([p.e,'Quiet filler for illustrations and image backgrounds.',`Navy text on it: ${r(cr(n,p.e[1]))}`]);
+ rows.push([['White','#ffffff'],'Reading space. Long text and the header, so the logo stays clear.',`Navy text on it: ${r(cr(n,'#ffffff'))}`]);
+ $('roles').innerHTML=rows.map(a=>`<div><i style="background:${a[0][1]}"></i><b>${a[0][0]} ${a[0][1]}</b><span>${a[1]} ${a[2]}.</span></div>`).join('');
+ $('type').innerHTML=`<div><p class="hd">${f.t}</p></div><div><p class="bd">${f.d}</p><p style="margin-top:10px">${f.r}</p></div>`;
+}
+wire('navies',i=>{N=i;drawMap()});wire('pals',i=>{P=i;site()});wire('fonts',i=>{F=i;site()});
+drawMap();site();
+window.__cr=()=>PAL.map(p=>[p.k,cr('#ffffff',p.n[1]),cr(p.n[1],p.p[1]),cr('#ffffff',p.p[1]),cr('#06131d',p.p[1]),cr(p.n[1],p.l[1])].map(x=>+x.toFixed(2)));
+}
+</script>
+</body>
+</html>
