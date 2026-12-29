@@ -22,10 +22,11 @@ Source: No. 141 in *A Dictionary of Color Combinations*, plus white. Boards: [Na
 - **NO SMALL ORANGE TEXT:** orange on navy is 4.5 to 1 and orange on white is 2.9 to 1. Use green on navy, navy on white.
 - **TYPE:** Archivo only. Headlines 800 at 122% width, tracking -0.025em. Body 400 to 700 at normal width.
 - **TYPE MOTION:** "complicated" opens from 62% to 122% width on load.
-- **LOGO:** unchanged, always on white. Its dark reds get lost on navy.
+- **LOGO:** the character with one big eye, orange on a green base. Full color on white or navy. One color on green or orange, because half of it disappears there. Rules and files: `brand/index.html`.
+- **LIVE LOGO:** contact section only. People can pick it up, drop it and push it. It stays inside that section. No costumes.
 - **SHAPE:** square corners, flat color, no shadows, no pills.
 - **LABELS:** sentence case on the site (Shipped, Validated, In progress).
-- **PREP TRAY:** projects sit in labeled pans. They start scattered, settle on load, lean away from the cursor, and drift apart on scroll.
+- **PREP TRAY:** projects sit in labeled pans. They start scattered, settle on load, and drift apart on scroll. They don't follow the cursor, only the logo's eye does.
 
 ## MOTION RULES
 - **EASE:** `cubic-bezier(.2,.7,.1,1)`, 0.6–1.1s for reveals, 0.2–0.3s for hover.
